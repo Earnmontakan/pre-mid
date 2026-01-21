@@ -57,3 +57,61 @@ function selectOperator(op) {
   operator = op;
   display = ""; // แก้ Bug #2: Reset display เป็นค่าว่างเพื่อรอเลขถัดไป [cite: 505-506]
 }
+// คำนวณผลลัพธ์ [cite: 442]
+function calculate() {
+  if (operand1 === null || operator === null || display === "") return;
+  operand2 = Number(display);
+
+  // แก้ Bug #3: ป้องกันการหารด้วยศูนย์ [cite: 507-508]
+  if (operator === "÷" && operand2 === 0) {
+    alert("Cannot divide by zero!");
+    clearAll();
+    return;
+  }
+
+  let result;
+  switch (operator) {
+    case "+":
+      result = operand1 + operand2;
+      break;
+    case "-":
+      result = operand1 - operand2;
+      break;
+    case "×":
+      result = operand1 * operand2;
+      break;
+    case "÷":
+      result = operand1 / operand2;
+      break;
+  }
+
+  // บันทึกประวัติ (ล่าสุดขึ้นก่อน) [cite: 463, 180]
+  history.push(`${operand1} ${operator} ${operand2} = ${result}`);
+  display = String(result);
+  operand1 = null;
+  operator = null;
+  updateDisplay();
+  updateHistoryDisplay();
+}
+
+// ล้างค่าทั้งหมด [cite: 471]
+function clearAll() {
+  display = "0";
+  operand1 = null;
+  operand2 = null;
+  operator = null;
+  updateDisplay();
+}
+
+function updateDisplay() {
+  document.getElementById("display").textContent = display || "0";
+}
+
+function updateHistoryDisplay() {
+  const historyList = document.getElementById("history-list");
+  historyList.innerHTML = history
+    .slice() // copy array ก่อน reverse เพื่อไม่ให้กระทบค่าเดิม
+    .reverse() // [cite: 482]
+    .map((item) => `<p>• ${item}</p>`)
+    .join("");
+}
