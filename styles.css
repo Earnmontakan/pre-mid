@@ -1,54 +1,86 @@
-/* styles.css */
-.calculator {
+/* จัดวางตำแหน่งเครื่องคิดเลขให้อยู่กลางจอ [cite: 373-378] */
+body {
+  font-family: Arial, sans-serif;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  max-width: 300px;
-  margin: auto;
+  justify-content: center;
+  padding-top: 50px;
+  background-color: #f4f4f9;
 }
 
-#display {
-  width: 100%;
+.calculator {
+  background: white;
   padding: 20px;
-  font-size: 32px;
-  text-align: right; /* [cite: 94] */
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 320px;
+}
+
+/* หน้าจอแสดงผล [cite: 379-386] */
+#display {
+  background: #eee;
+  padding: 20px;
+  font-size: 2rem;
+  text-align: right;
   border: 2px solid #333;
   border-radius: 8px;
-  box-sizing: border-box;
+  margin-bottom: 20px;
+  min-height: 40px;
 }
 
+/* จัดปุ่มตัวเลขเป็น 3 คอลัมน์ [cite: 387-390] */
 .buttons {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* [cite: 92] */
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  width: 100%;
+  margin-bottom: 10px;
+}
+
+/* จัดปุ่มเครื่องหมายเป็นแนวนอน [cite: 93] */
+.operators-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
 }
 
 button {
   padding: 15px;
-  font-size: 18px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 6px;
   cursor: pointer;
-  border-radius: 5px;
-  border: 1px solid #ccc;
-  background-color: #eee; /* สีปุ่มตัวเลข: เทา [cite: 96] */
+  transition: 0.2s;
 }
 
+button:hover {
+  opacity: 0.8;
+}
+
+/* สีของปุ่มแต่ละประเภท [cite: 96-99] */
 .operator {
   background-color: #2196f3;
   color: white;
-} /* สีน้ำเงิน [cite: 97] */
+  flex: 1;
+} /* น้ำเงิน */
 .equals {
   background-color: #4caf50;
   color: white;
-} /* สีเขียว [cite: 99] */
+} /* เขียว */
 .clear {
   background-color: #f44336;
   color: white;
-} /* สีแดง [cite: 98] */
+  width: 100%;
+} /* แดง */
+
+/* ส่วนของ History [cite: 95] */
+.history {
+  margin-top: 20px;
+  border-top: 1px solid #ddd;
+}
 
 #history-list {
-  max-height: 150px; /* [cite: 95] */
-  overflow-y: auto; /* [cite: 95] */
-  width: 100%;
+  max-height: 120px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  color: #555;
 }
